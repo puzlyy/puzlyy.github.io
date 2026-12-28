@@ -1,0 +1,227 @@
+<html lang="ar" dir="rtl"><head><style>* { -webkit-text-size-adjust: 86.33333333333333% !important; }</style><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مخك صاحي؟ | ألعاب ألغاز عربية خفيفة</title>
+<meta name="description" content="العب ألعاب ألغاز عربية مجانية: ذاكرة الألوان، الكلمة المخبأة، والرقم الناقص. تحدّى مخك كل يوم واجمع النقاط.">
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:linear-gradient(180deg,#fff7e6,#ffe9f3 55%,#e6f4ff);color:#263238}
+header{background:#6c3df4;color:#fff;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:24px;font-weight:900}
+nav a{color:#fff;text-decoration:none;margin-inline-start:14px;font-weight:700;font-size:14px}
+.wrap{max-width:860px;margin:auto;padding:16px}
+.hero{text-align:center;padding:26px 10px 8px}
+.hero h1{font-size:38px;margin:6px 0;color:#4a1fb8}
+.hero p{font-size:17px;color:#546e7a}
+.scorebar{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.pill{background:#fff;border:3px solid #ffd54f;border-radius:999px;padding:8px 16px;font-weight:900}
+.ad{background:#fff;border:2px dashed #b0bec5;border-radius:14px;color:#78909c;text-align:center;padding:22px 10px;margin:18px 0;font-weight:700}
+.ad small{display:block;font-weight:400;margin-top:4px}
+.card{background:#fff;border-radius:22px;padding:20px;margin:18px 0;box-shadow:0 8px 24px rgba(74,31,184,.12)}
+.card h2{margin:0 0 6px;font-size:26px}
+.card .sub{color:#607d8b;margin:0 0 14px}
+button{cursor:pointer;border:0;border-radius:14px;padding:13px 22px;font-size:17px;font-weight:900;background:#ff7043;color:#fff;box-shadow:0 4px 0 #d84315}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #d84315}
+button.alt{background:#26a69a;box-shadow:0 4px 0 #00695c}
+.msg{min-height:28px;font-weight:800;font-size:17px;margin:12px 0}
+.colors{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:340px;margin:14px auto}
+.colorbtn{height:96px;border-radius:20px;opacity:.85;box-shadow:none}
+.colorbtn.flash{opacity:1;outline:5px solid #263238;transform:scale(1.04)}
+.letters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.letter{width:52px;height:52px;font-size:24px;background:#fff3e0;color:#e65100;border:3px solid #ffb74d;box-shadow:none;border-radius:14px;padding:0}
+.letter.used{opacity:.25}
+.answer{font-size:30px;font-weight:900;letter-spacing:4px;min-height:44px;text-align:center;color:#4a1fb8}
+.seq{font-size:32px;font-weight:900;text-align:center;letter-spacing:2px;margin:14px 0}
+.opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.opts button{background:#5e35b1;box-shadow:0 4px 0 #311b92;min-width:76px}
+article p,article li{line-height:1.9;font-size:16px}
+details{background:#fafafa;border-radius:14px;padding:12px 16px;margin:10px 0}
+summary{font-weight:900;cursor:pointer}
+footer{background:#263238;color:#eceff1;text-align:center;padding:26px 14px;margin-top:30px}
+footer a{color:#ffd54f;margin:0 10px;cursor:pointer;text-decoration:none;font-weight:700}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;padding:20px}
+.modal .box{background:#fff;border-radius:20px;max-width:560px;margin:8vh auto;padding:24px;max-height:76vh;overflow:auto;line-height:1.9}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🧠 مخك صاحي؟</div>
+<nav><a href="#games">العب الآن</a><a href="#about-games">عن الألعاب</a><a href="#faq">الأسئلة الشائعة</a></nav>
+</header>
+<div class="wrap">
+<section class="hero">
+<h1>تحدّى مخك كل يوم 🎯</h1>
+<p>ثلاث ألعاب ألغاز عربية خفيفة، مستويات بتتصعب، ونقاط بتتجمع. كم مستوى بتقدر توصل؟</p>
+<div class="scorebar">
+<span class="pill">⭐ نقاطي: <span id="total">0</span></span>
+<span class="pill">📅 تحدي اليوم: <span id="daily">حل ٣ كلمات بدون تلميح</span></span>
+</div>
+<button class="alt" onclick="shareScore()">📤 شارك نتيجتي</button>
+</section>
+
+<!-- مكان إعلان علوي: استبدل هذا الصندوق بكود AdSense بعد القبول -->
+<div class="ad">مكان إعلان AdSense<small>بانر علوي 728×90 / متجاوب</small></div>
+
+<div id="games">
+<section class="card">
+<h2>🎨 ١) ذاكرة الألوان</h2>
+<p class="sub">رح تومض الألوان بترتيب معين، وبعدها عيد نفس الترتيب. كل مستوى بيزيد لون.</p>
+<div class="colors">
+<button class="colorbtn" style="background:#ef5350" onclick="tapColor(0)" aria-label="أحمر"></button>
+<button class="colorbtn" style="background:#42a5f5" onclick="tapColor(1)" aria-label="أزرق"></button>
+<button class="colorbtn" style="background:#66bb6a" onclick="tapColor(2)" aria-label="أخضر"></button>
+<button class="colorbtn" style="background:#ffee58" onclick="tapColor(3)" aria-label="أصفر"></button>
+</div>
+<div class="msg" id="msg1">اكبس ابدأ وشوف الترتيب منيح 👀</div>
+<button onclick="startColors()">▶ ابدأ المستوى <span id="lvl1">1</span></button>
+</section>
+
+<!-- مكان إعلان بين الألعاب -->
+<div class="ad">مكان إعلان AdSense<small>إعلان داخل المحتوى / متجاوب</small></div>
+
+<section class="card">
+<h2>🔤 ٢) الكلمة المخبأة</h2>
+<p class="sub">الحروف مبعثرة، اكبسها بالترتيب الصح لتكوّن الكلمة. التلميح بيساعدك.</p>
+<div class="answer" id="wordAnswer">؟؟؟؟</div>
+<div class="letters" id="letters"><button class="letter" id="lt0" onclick="pickLetter(this,'ت')">ت</button><button class="letter" id="lt1" onclick="pickLetter(this,'ا')">ا</button><button class="letter" id="lt2" onclick="pickLetter(this,'ف')">ف</button><button class="letter" id="lt3" onclick="pickLetter(this,'ح')">ح</button></div>
+<div class="msg" id="msg2">شو الكلمة؟ 🤔</div>
+<button onclick="newWord()">▶ كلمة جديدة</button>
+<button class="alt" onclick="hintWord()">💡 تلميح</button>
+<button class="alt" onclick="clearWord()">↩ مسح</button>
+</section>
+
+<section class="card">
+<h2>🔢 ٣) الرقم الناقص</h2>
+<p class="sub">اكتشف نمط المتتالية واختار الرقم اللي بيكملها.</p>
+<div class="seq" id="seq">8 ، 16 ، 32 ، 64 ، ؟</div>
+<div class="opts" id="opts"><button onclick="pickSeq(128)">128</button><button onclick="pickSeq(133)">133</button><button onclick="pickSeq(130)">130</button><button onclick="pickSeq(125)">125</button></div>
+<div class="msg" id="msg3">شو الرقم الناقص؟ 🤔</div>
+<button onclick="newSeq()">▶ متتالية جديدة</button>
+</section>
+</div>
+
+<!-- مكان إعلان سفلي -->
+<div class="ad">مكان إعلان AdSense<small>بانر سفلي / متجاوب</small></div>
+
+<article class="card" id="about-games">
+<h2>ليش ألعاب الألغاز مفيدة؟</h2>
+<p>ألعاب الذاكرة والألغاز بتشغّل أكثر من مهارة بنفس الوقت: الانتباه، سرعة الملاحظة، والتفكير المنطقي. لعبة ذاكرة الألوان مثلاً بتدرّب الذاكرة قصيرة المدى، لأنك لازم تحتفظ بالترتيب براسك ثواني وبعدين تعيده. أما الكلمة المخبأة فبتقوّي حصيلتك اللغوية وسرعة ربط الحروف، والرقم الناقص بيعلّمك تلاحظ الأنماط، وهي مهارة بنستخدمها بالرياضيات والبرمجة وحتى بالحياة اليومية.</p>
+<p>أحلى شي بهاي الألعاب إنها قصيرة: جولة وحدة بتاخد أقل من دقيقة، فبتقدر تلعبها باستراحة قصيرة أو وانت مستني. ومع تصاعد المستويات، مخك بيضل متحدّى وما بيمل. جرّب توصل لمستوى أعلى كل يوم، وشارك نتيجتك مع صحابك وشوف مين مخه أصحى.</p>
+<h3>كيف تجمع نقاط أكثر؟</h3>
+<ul>
+<li>ركّز على الترتيب كامل قبل ما تبدأ تكبس، لا تستعجل.</li>
+<li>بالكلمة المخبأة، دور على الحروف اللي عادة بتيجي مع بعض بالعربي.</li>
+<li>بالمتتالية، احسب الفرق بين كل رقمين، غالباً النمط بيبين من هناك.</li>
+<li>العب تحدي اليوم كل يوم، الاستمرارية أهم من جلسة طويلة وحدة.</li>
+</ul>
+</article>
+
+<section class="card" id="faq">
+<h2>الأسئلة الشائعة</h2>
+<details><summary>هل اللعب مجاني؟</summary><p>نعم، كل الألعاب مجانية بالكامل وبدون تسجيل أو تحميل.</p></details>
+<details><summary>هل بشتغل الموقع على التلفون؟</summary><p>نعم، الموقع مصمم للتلفون أولاً ويشتغل على أي متصفح.</p></details>
+<details><summary>وين بتروح نقاطي؟</summary><p>نقاطك محفوظة على جهازك نفسه، وبتضل موجودة لما ترجع تزور الموقع من نفس المتصفح.</p></details>
+<details><summary>كل كم بيتجدد تحدي اليوم؟</summary><p>كل يوم عند منتصف الليل بيطلع تحدي جديد.</p></details>
+</section>
+</div>
+
+<footer>
+<div>
+<a onclick="openModal('privacy')">سياسة الخصوصية</a>
+<a onclick="openModal('about')">من نحن</a>
+<a onclick="openModal('contact')">اتصل بنا</a>
+</div>
+<p>© <span id="year">2026</span> مخك صاحي؟ — ألعاب ألغاز عربية</p>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()">
+<div class="box"><div id="modalText"></div><button onclick="closeModal()">إغلاق</button></div>
+</div>
+
+<script>
+let total=+localStorage.getItem('puzlyy_total')||0;
+const $=id=>document.getElementById(id);
+function renderTotal(){$('total').textContent=total;localStorage.setItem('puzlyy_total',total)}
+function addPoints(n){total+=n;renderTotal()}
+renderTotal();$('year').textContent=new Date().getFullYear();
+const challenges=['اوصل للمستوى ٥ بذاكرة الألوان','حل ٣ كلمات بدون تلميح','حل ٥ متتاليات ورا بعض','اجمع ١٠٠ نقطة اليوم','اوصل للمستوى ٧ بذاكرة الألوان','حل كلمة من ٦ حروف','لا تغلط ولا مرة بثلاث جولات'];
+$('daily').textContent=challenges[new Date().getDate()%challenges.length];
+function shareScore(){const t='جمعت '+total+' نقطة بلعبة مخك صاحي؟ 🧠 بتقدر تتفوق علي؟ '+location.href;
+if(navigator.share)navigator.share({text:t});else{navigator.clipboard&&navigator.clipboard.writeText(t);alert('انسخت نتيجتك، الصقها وين ما بدك 📤')}}
+
+/* ذاكرة الألوان */
+let lvl=1,pattern=[],input=[],showing=false;
+function flash(i){const b=document.querySelectorAll('.colorbtn')[i];b.classList.add('flash');setTimeout(()=>b.classList.remove('flash'),420)}
+function startColors(){pattern=[];input=[];showing=true;
+for(let i=0;i<lvl+2;i++)pattern.push(Math.floor(Math.random()*4));
+$('msg1').textContent='ركّز... 👀';
+pattern.forEach((c,i)=>setTimeout(()=>flash(c),600*(i+1)));
+setTimeout(()=>{showing=false;$('msg1').textContent='دورك! عيد الترتيب 🎯'},600*(pattern.length+1));}
+function tapColor(i){if(showing||!pattern.length)return;flash(i);input.push(i);
+if(input[input.length-1]!==pattern[input.length-1]){$('msg1').textContent='غلط! 😅 وصلت للمستوى '+lvl+'، حاول مرة ثانية';pattern=[];lvl=1;$('lvl1').textContent=lvl;return}
+if(input.length===pattern.length){addPoints(lvl*10);$('msg1').textContent='صح! 🎉 +'+(lvl*10)+' نقطة';lvl++;$('lvl1').textContent=lvl;pattern=[]}}
+
+/* الكلمة المخبأة */
+const words=[['تفاح','فاكهة حمرا أو خضرا'],['قمر','بيضوي بالليل'],['كتاب','بتقرأه'],['بحر','مي وملح وموج'],['شمس','بتطلع الصبح'],['مدرسة','بتتعلم فيها'],['قهوة','مشروب الصبح'],['نجوم','بالسما بالليل'],['حديقة','فيها شجر وورد'],['طائرة','بتطير بالسما'],['مفتاح','بيفتح الباب'],['ساعة','بتعرف منها الوقت']];
+let curWord='',curHint='',picked='';
+function newWord(){const w=words[Math.floor(Math.random()*words.length)];curWord=w[0];curHint=w[1];picked='';
+let letters=curWord.split('').sort(()=>Math.random()-.5);
+if(letters.join('')===curWord)letters.reverse();
+$('letters').innerHTML=letters.map((l,i)=>'<button class="letter" id="lt'+i+'" onclick="pickLetter(this,\''+l+'\')">'+l+'</button>').join('');
+$('wordAnswer').textContent='؟'.repeat(curWord.length);$('msg2').textContent='شو الكلمة؟ 🤔'}
+function pickLetter(btn,l){if(btn.classList.contains('used'))return;btn.classList.add('used');picked+=l;
+$('wordAnswer').textContent=picked+'؟'.repeat(curWord.length-picked.length);
+if(picked.length===curWord.length){
+if(picked===curWord){addPoints(curWord.length*5);$('msg2').textContent='برافو! 🎉 الكلمة هي «'+curWord+'» +'+(curWord.length*5)+' نقطة'}
+else{$('msg2').textContent='مش هي 😅 اكبس مسح وحاول ترتيب ثاني'}}}
+function clearWord(){picked='';document.querySelectorAll('.letter').forEach(b=>b.classList.remove('used'));
+$('wordAnswer').textContent='؟'.repeat(curWord.length)}
+function hintWord(){$('msg2').textContent='💡 تلميح: '+curHint}
+newWord();
+
+/* الرقم الناقص */
+let seqAnswer=0;
+function newSeq(){const type=Math.floor(Math.random()*3);let a=[],start=2+Math.floor(Math.random()*8);
+if(type===0){const d=2+Math.floor(Math.random()*6);for(let i=0;i<5;i++)a.push(start+d*i)}
+else if(type===1){const d=2+Math.floor(Math.random()*3);for(let i=0;i<5;i++)a.push(start*Math.pow(d,i))}
+else{for(let i=0;i<5;i++)a.push(start+i*i)}
+seqAnswer=a[4];
+$('seq').textContent=a.slice(0,4).join(' ، ')+' ، ؟';
+let opts=[seqAnswer,seqAnswer+2,seqAnswer-3,seqAnswer+5].sort(()=>Math.random()-.5);
+$('opts').innerHTML=opts.map(o=>'<button onclick="pickSeq('+o+')">'+o+'</button>').join('');
+$('msg3').textContent='شو الرقم الناقص؟ 🤔'}
+function pickSeq(o){if(o===seqAnswer){addPoints(15);$('msg3').textContent='صح! 🎉 +15 نقطة، اكبس متتالية جديدة'}else{$('msg3').textContent='غلط 😅 فكّر بالفرق بين الأرقام'}}
+newSeq();
+
+/* النوافذ */
+const pages={
+privacy:'<h3>سياسة الخصوصية</h3><p>موقع «مخك صاحي؟» لا يطلب تسجيلاً ولا يجمع بيانات شخصية. نقاط اللعب تُحفظ على جهازك فقط. قد نعرض إعلانات من شركاء مثل Google AdSense، وهم قد يستخدمون ملفات تعريف الارتباط لعرض إعلانات مناسبة. يمكنك التحكم بذلك من إعدادات متصفحك.</p>',
+about:'<h3>من نحن</h3><p>«مخك صاحي؟» موقع ألعاب ألغاز عربية خفيفة، هدفه تسلية سريعة وتحدّي يومي للذاكرة والتفكير، بدون تحميل وبدون تسجيل.</p>',
+contact:'<h3>اتصل بنا</h3><p>لأي ملاحظة أو اقتراح لعبة جديدة، راسلنا على البريد الإلكتروني وسيتم الرد بأقرب وقت.</p>'};
+function openModal(k){$('modalText').innerHTML=pages[k];$('modal').style.display='block'}
+function closeModal(){$('modal').style.display='none'}
+</script>
+<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+
+</body></html>
